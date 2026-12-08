@@ -401,6 +401,10 @@
   .labs li { padding: 14px 0 16px; border-top: 1px solid var(--rule); }
   .labs li b { display: block; font-weight: 600; font-size: 16px; }
   .labs li span { display: block; margin-top: 3px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+  .dash-figs { display: grid; gap: 18px; margin-top: 8px; }
+  .dash-figs figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px; }
+  .dash-figs img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .dash-figs figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
   .source-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
 
   .service {
@@ -493,6 +497,7 @@
     <a class="brand" href="#inicio" aria-label="Isaac Castañeda Montoya, inicio"><span class="mono-badge">ICM</span><span class="brand-name">Isaac Castañeda Montoya</span></a>
     <ul class="nav-links">
       <li><a href="#proyecto">Proyecto</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
       <li><a href="#datos">Datos científicos</a></li>
       <li><a href="#comunicacion">Comunicación</a></li>
       <li><a href="#herramientas">Herramientas</a></li>
@@ -662,6 +667,51 @@
         <summary>Nota técnica (para lectores de física)</summary>
         <p>Clasificación de orbifolios toroidales simétricos de la cuerda heterótica que dan lugar a teorías efectivas en cuatro dimensiones sin supersimetría (<span class="nw"><span class="m">N</span>&nbsp;=&nbsp;0</span>), a partir de la clasificación cristalográfica de grupos espaciales en seis dimensiones: 7,043 clases Q (grupos de punto), 85,122 clases Z (geometría del toro) y cerca de 28.9 millones de clases de equivalencia afín (roto-traslaciones). Se estudió además la estructura de puntos fijos de clases afines seleccionadas. Título de la tesis: <em>Geometrías para compactificaciones de cuerdas sin supersimetría</em>.</p>
       </details>
+    </div>
+  </section>
+
+  <section class="block" id="dashboard" aria-labelledby="dash-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Power BI</p>
+        <h2 id="dash-titulo">Dashboard de marketing multicanal</h2>
+        <p class="lead">Recreé en Power BI un tablero ejecutivo de marketing a partir de una captura de referencia: ocho KPI con su cambio contra el periodo anterior, tablas de desempeño por canal, fuente y campaña, y la tendencia mensual del gasto. Hice dos versiones de la gráfica de tendencia para comparar cuál se lee mejor.</p>
+      </div>
+
+      <div class="dash-figs">
+        <figure>
+          <img src="img/dashboard_barras.jpg" width="1600" height="1002" loading="lazy" alt="Dashboard de marketing en Power BI con ocho tarjetas de KPI, tablas de desempeño por canal, fuente y campaña, y gráfica de columnas apiladas del gasto mensual por canal de octubre de 2022 a diciembre de 2023.">
+          <figcaption>Versión B: columnas apiladas. Muestra a la vez el gasto total de cada mes y cuánto aporta cada canal.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/dashboard_lineas.jpg" width="1600" height="1002" loading="lazy" alt="La misma página del dashboard con la tendencia del gasto mensual dibujada como líneas con puntos, una por canal.">
+          <figcaption>Versión A: líneas con puntos. Cada punto es un mes; facilita comparar la evolución de cada canal.</figcaption>
+        </figure>
+      </div>
+
+      <div class="practices">
+        <div class="practice">
+          <h3>Datos simulados con un modelo</h3>
+          <p>Generé en Python 5,019 filas diarias (oct 2022 – dic 2023) para 4 canales, 9 fuentes y 12 campañas. Cada fila sigue el embudo: gasto con estacionalidad y ruido, impresiones según el CPM de cada fuente, clics y conversiones con distribuciones binomiales, de modo que los conteos son enteros y coherentes entre sí.</p>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>Simulación</li></ul>
+        </div>
+        <div class="practice">
+          <h3>Modelo y medidas DAX</h3>
+          <p>Tabla de calendario relacionada con los hechos, 51 medidas DAX organizadas por carpetas: totales, razones como cociente de sumas (CPM, CTR, CPC, tasa de conversión) y el mismo número de días inmediatamente antes del rango elegido para calcular el cambio.</p>
+          <ul class="chips"><li>Power BI</li><li>DAX</li><li>Modelado de datos</li></ul>
+        </div>
+        <div class="practice">
+          <h3>Diseño para decidir rápido</h3>
+          <p>Flechas y colores según si el cambio es bueno o malo para cada métrica (un CPM más alto es rojo), formato condicional tipo mapa de calor en las tablas y segmentaciones por fuente, canal, campaña y fechas.</p>
+          <ul class="chips"><li>Visualización</li><li>Formato condicional</li><li>KPI</li></ul>
+        </div>
+        <div class="practice">
+          <h3>Lo que muestran los datos</h3>
+          <p>En el primer trimestre de 2023, Paid Search creció cerca de 29% en impresiones con CTR estable (≈4.4%) y aporta alrededor del 70% de las conversiones; Paid Social cayó 45% en impresiones y 18% en CTR. El mayor pico de gasto es Programmatic en agosto de 2023.</p>
+          <ul class="chips"><li>Análisis</li><li>Comunicación de hallazgos</li></ul>
+        </div>
+      </div>
+      <p class="source-note">Ejercicio técnico para un proceso de selección (diciembre de 2026). Los datos son ficticios y los generé yo.</p>
     </div>
   </section>
 
